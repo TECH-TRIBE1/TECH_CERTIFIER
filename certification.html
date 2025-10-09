@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifying Progress - CERTIFIER</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .loading-icon {
+      font-size: 60px;
+      color: #3498db;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success-icon {
+      font-size: 60px;
+      color: #2ecc71;
+      animation: pop 0.5s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .status-text {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #2c3e50;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-shield-alt"></i>
+      <span>CERTIFIER</span>
+    </div>
+  </header>
+
+  <!-- Certification Container -->
+  <div class="container" id="certificationContainer">
+    <i class="fas fa-spinner loading-icon"></i>
+    <p class="status-text">Your document is being certified. Please wait...</p>
+  </div>
+
+  <script>
+    // Simulate backend certification process (e.g., 3 seconds)
+    setTimeout(() => {
+      const container = document.getElementById("certificationContainer");
+      container.innerHTML = `
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2>Certifying Complete!</h2>
+        <p class="status-text">Your document has been successfully certified and added to your record.</p>
+        <a href="profile.html" class="btn">Return to Dashboard</a>
+      `;
+    }, 3000);
+  </script>
+</body>
+</html>

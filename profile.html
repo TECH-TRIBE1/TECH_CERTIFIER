@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="styles/profile.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>CERTIFIER</h2>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="active"><i class="fas fa-user"></i> Profile</a>
+        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+         <a href="form Page.html"><i class="fas fa-file-signature"></i> Certify</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <h1>Profile Dashboard</h1>
+        <div class="user-info">
+          <li><i class="fas fa-user"></i> </li>
+          <span>Mojalefa</span>
+        </div>
+      </header>
+
+      <!-- Cards -->
+      <section class="content">
+        <!-- Personal Info -->
+        <div class="card">
+          <h2>Personal Information</h2>
+          <p><strong>Full Name:</strong> Mojalefa</p>
+          <p><strong>Email:</strong> Mojalefa@email.com</p>
+          <button class="btn">Update Info</button>
+        </div>
+
+        <!-- Certified History -->
+        <div class="card">
+          <h2>Certified History</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>Passport Scan</td>
+                <td>2025-09-10</td>
+                <td><span class="status success">Certified</span></td>
+              </tr>
+              <tr>
+                <td>Transcript</td>
+                <td>2025-09-18</td>
+                <td><span class="status pending">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="card">
+          <h2>Security Settings</h2>
+          <p><strong>Password:</strong> ******** <button class="btn small">Change</button></p>
+          <p><strong>Two-Factor Authentication:</strong> <span class="status success">Enabled</span></p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

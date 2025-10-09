@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Documents - CERTIFIER</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/upload.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html" class="logo-link">
+          <i class="fas fa-shield-alt logo-icon"></i>
+          <span class="logo-text">CERTIFIER</span>
+        </a>
+      </div> 
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Progress Indicator -->
+  <div class="progress" id="progressBar">
+    <div class="step active" id="step1-indicator">1. Upload Document</div>
+    <div class="step" id="step2-indicator">2. Face Scan</div>
+  </div>
+
+  <!-- Step Container -->
+  <div class="container">
+    <!-- Step 1: Upload -->
+    <div class="step-content active" id="step1">
+      <h2><i class="fas fa-file-upload"></i> Step 1: Upload Your Document</h2>
+      <p id="docInstruction">Please upload a clear file.</p>
+      <p id="metaInfo" style="color:#6b6b6b;font-size:0.95rem;"></p>
+
+      <div class="upload-area" id="uploadArea" tabindex="0">
+        <i class="fas fa-upload upload-icon"></i>
+        <p class="upload-text">Upload your front of your ID</p>
+        <input type="file" id="docUploadFront" accept=".jpg,.jpeg,.png,.pdf">
+      </div>
+
+      <!-- Back of ID (only for ID flow) -->
+      <div class="upload-area hidden" id="uploadAreaBack" tabindex="0">
+        <i class="fas fa-upload upload-icon"></i>
+        <p class="upload-text">Upload the BACK of the ID/ </p>
+        <input type="file" id="docUploadBack" accept=".jpg,.jpeg,.png,.pdf">
+      </div>
+
+
+    </div>
+
+    <!-- Step 2: Face Scan (only for ID) -->
+    <div class="step-content hidden" id="step2">
+      <h2><i class="fas fa-user-circle"></i> Step 2: Verify with Live Face Scan</h2>
+      <p>Allow camera access and position your face inside the frame.</p>
+
+      <div class="camera-box" id="cameraBox">
+        <video id="camera" autoplay playsinline></video>
+      </div>
+
+      <div class="form-actions">
+        <a href="form page.html" class="btn btn-secondary compact" id="backBtn">Back</a>
+        <button class="btn btn-primary compact" id="captureBtn">Start Camera</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/upload.js"></script>
+</body>
+</html>

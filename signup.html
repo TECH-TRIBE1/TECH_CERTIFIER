@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/sign-up.css">
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+  <div class="header-container">
+      <div class="logo">
+        <a href="index.html" class="logo-link">
+          <i class="fas fa-shield-alt logo-icon"></i>
+          <span class="logo-text">CERTIFIER</span>
+        </a>
+      </div>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+        <li><a href="login.html" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <!-- Sign Up Form -->
+  <div class="form-container">
+    <h2><i class="fas fa-user-plus"></i> Create Your Account</h2>
+    <form id="signin">
+      <label for="newUser">Email</label>
+      <input type="email" id="newUser" name="username" required placeholder="Enter your email">
+
+      <label for="newPass">Password</label>
+      <input type="password" id="newPass" name="password" required placeholder="Enter your password">
+
+      <label for="confirmPass">Confirm Password</label>
+      <input type="password" id="confirmPass" name="confirmPassword" required placeholder="Re-enter your password">
+
+      <button type="submit" class="btn btn-primary">Sign Up</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="login.html">Log In</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signin").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("newUser").value.trim();
+      const password = document.getElementById("newPass").value;
+      const confirmpass = document.getElementById("confirmPass").value;
+
+      if (password !== confirmpass) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+
+      if (users[username]) {
+        alert("Username already exists. Please choose another.");
+        return;
+      }
+
+      users[username] = password;
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Signup successful! You can now log in.");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

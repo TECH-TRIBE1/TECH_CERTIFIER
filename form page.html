@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Page</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-shield-alt logo-icon"></i>
+        <span class="logo-text">CERTIFIER</span>
+      </div>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Form Section -->
+  <div class="form-wrapper">
+    <div class="form-card">
+      <h2 class="form-title">Please fill out the form below to certify your document</h2>
+      
+      <form id="documents" novalidate>
+        <!-- Contact Info (email input) -->
+        <div class="form-group">
+          <label for="contact"><i class="fas fa-envelope"></i> Contact Email</label>
+          <input id="contact" class="form-input" type="email" placeholder="you@example.com" required />
+          <small class="helper-text" id="contactHelp" style="color:#7f8c8d; display:block; margin-top:6px;">We'll use this email to send your certified documents.</small>
+        </div>
+
+        <!-- Stamp Location removed per request -->
+
+        <!-- Document Type -->
+        <div class="form-group">
+          <label for="doctype"><i class="fas fa-file-alt"></i> Document Type</label>
+          <select id="doctype" class="form-input" required>
+            <option value="">Select document type</option>
+            <option value="id">ID Card</option>
+            <option value="idbook">ID Book</option>
+            <option value="matric">Matric Certificate</option>
+            <option value="license">License</option>
+          </select>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary">
+            <i class="fas fa-undo"></i> Reset Form
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-arrow-right"></i> Next
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Client-side validation + redirect to upload page with params
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('documents');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const contact = document.getElementById('contact').value.trim();
+        const docType = document.getElementById('doctype').value.trim();
+
+        // Basic validation
+        if (!contact || !docType) {
+          alert('⚠️ Please complete all fields before continuing.');
+          console.warn('Form validation failed', { contact, docType });
+          return;
+        }
+
+        // Validate email format using browser validation
+        const emailInput = document.getElementById('contact');
+        if (!emailInput.checkValidity()) {
+          alert('Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+
+        // Build query string safely
+        const qs = new URLSearchParams({
+          docType: docType,
+          contact: contact
+        }).toString();
+
+        console.log('Redirecting to upload page with params:', qs);
+        window.location.href = `upload.html?${qs}`;
+      });
+    });
+  </script>
+</body>
+</html>
